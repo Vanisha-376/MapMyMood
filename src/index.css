@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm travel-inspired color palette */
+    --background: 30 20% 98%;
+    --foreground: 25 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Warm sunset orange as primary */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft cream secondary */
+    --secondary: 35 40% 94%;
+    --secondary-foreground: 25 30% 25%;
+
+    --muted: 30 20% 94%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Warm amber accent */
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Teal for religion module */
+    --temple: 175 70% 35%;
+    --temple-foreground: 0 0% 100%;
+
+    /* Emerald for tourism */
+    --tourism: 160 60% 40%;
+    --tourism-foreground: 0 0% 100%;
+
+    /* Warm gradient stops */
+    --gradient-start: 25 95% 53%;
+    --gradient-mid: 35 92% 55%;
+    --gradient-end: 38 90% 50%;
+
+    --border: 30 25% 88%;
+    --input: 30 25% 88%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 30 20% 98%;
+    --sidebar-foreground: 25 30% 15%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 40% 94%;
+    --sidebar-accent-foreground: 25 30% 25%;
+    --sidebar-border: 30 25% 88%;
+    --sidebar-ring: 25 95% 53%;
+
+    /* Typography */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(25 30% 15% / 0.08);
+    --shadow-md: 0 8px 24px -4px hsl(25 30% 15% / 0.12);
+    --shadow-lg: 0 16px 48px -8px hsl(25 30% 15% / 0.15);
+    --shadow-glow: 0 4px 20px hsl(25 95% 53% / 0.25);
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 30 20% 95%;
+
+    --card: 25 20% 14%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 25 20% 14%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 25 90% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 15% 20%;
+    --secondary-foreground: 30 20% 90%;
+
+    --muted: 25 15% 20%;
+    --muted-foreground: 30 10% 60%;
+
+    --accent: 38 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --temple: 175 60% 45%;
+    --temple-foreground: 0 0% 100%;
+
+    --tourism: 160 50% 50%;
+    --tourism-foreground: 0 0% 100%;
+
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 25 90% 55%;
+
+    --sidebar-background: 25 25% 10%;
+    --sidebar-foreground: 30 20% 95%;
+    --sidebar-primary: 25 90% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 15% 20%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 25 15% 22%;
+    --sidebar-ring: 25 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)));
+  }
+
+  .gradient-temple {
+    background: linear-gradient(135deg, hsl(var(--temple)), hsl(175 60% 45%));
+  }
+
+  .gradient-tourism {
+    background: linear-gradient(135deg, hsl(var(--tourism)), hsl(160 50% 50%));
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-travel {
+    @apply bg-card rounded-xl overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-travel:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-back {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground bg-secondary rounded-lg transition-all duration-200 hover:bg-secondary/80;
+  }
+
+  .page-container {
+    @apply min-h-screen bg-background;
+  }
+
+  .page-header {
+    @apply sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3;
+  }
+
+  .content-container {
+    @apply max-w-6xl mx-auto px-4 py-6;
+  }
+
+  .input-travel {
+    @apply w-full px-4 py-3 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all;
+  }
+
+  .label-travel {
+    @apply block text-sm font-medium text-foreground mb-2;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
